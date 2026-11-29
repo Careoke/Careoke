@@ -37,6 +37,6 @@ void FreeTokens(Token **tokens, int count);
  *
  * @return Return the number of lyrics
  */
-int GetLRC(char *lrcFile, Token **token);
+int GetLRC(const char *lrcFile, Token **token);
 
 #endif // !TOKENIZER_H

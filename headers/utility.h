@@ -86,7 +86,7 @@ void ShowMessage(const char *msg, int padding, Postions pos, Color col, int font
  *
  * @return Returns the Height(y) of a Text
  */
-float MeasureTextHeight(char *text, int fontSize);
+float MeasureTextHeight(const char *text, int fontSize);
 
 /**
  * @brief Draw a using `Card` struct

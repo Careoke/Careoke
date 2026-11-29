@@ -120,7 +120,7 @@ void ShowMessage(const char *msg, int padding, Postions pos, Color col, int font
         fontSize, WHITE);
 }
 
-float MeasureTextHeight(char *text, int fontSize)
+float MeasureTextHeight(const char *text, int fontSize)
 {
     return MeasureTextEx(GetFontDefault(), text, fontSize, 2.0).y;
 }

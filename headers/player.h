@@ -16,6 +16,6 @@
  *
  * @return returns true when the music has ended
  */
-bool Player(char *musicDir, char *lrcDir);
+bool Player(const char *musicDir, char *lrcDir);
 
 #endif

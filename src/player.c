@@ -18,7 +18,7 @@ Color PbutCol4 = {136, 189, 164, 255};
 Color Texcol = {27, 60, 83, 255};
 Color Tcolor = {230, 57, 70, 255};
 
-bool Player(char *musicDir, char *lrcDir)
+bool Player(const char *musicDir, char *lrcDir)
 {
     if (filePathCounter != 2)
         filePathCounter = 2; // hardcoding it

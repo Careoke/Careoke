@@ -12,7 +12,7 @@ void FreeTokens(Token **tokens, int count)
     *tokens = NULL;
 }
 
-int GetLRC(char *lrcFile, Token **tokens)
+int GetLRC(const char *lrcFile, Token **tokens)
 {
     FILE *f = fopen(lrcFile, "r");
     if (!f)
