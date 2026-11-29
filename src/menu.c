@@ -675,7 +675,7 @@ enum OPT DrawPlay()
                 MusicTrack tmpCard = {0};
                 tmpCard.musicPath = filePaths[inMp3];
                 tmpCard.lrcPath = filePaths[inLrc];
-                tmpCard.name = GetFileName(filePaths[inMp3]);
+                tmpCard.name = strdup(GetFileName(filePaths[inMp3]));
                 tmpCard.songPath = "=0=";
                 Music tmpMus = LoadMusicStream(filePaths[inMp3]);
                 if (IsMusicValid(tmpMus))
@@ -796,7 +796,7 @@ enum OPT DrawPlay()
                     MusicTrack tmpCard = {0};
                     tmpCard.musicPath = filePaths[inMp3];
                     tmpCard.lrcPath = filePaths[inLrc];
-                    tmpCard.name = GetFileName(filePaths[inMp3]);
+                    tmpCard.name = strdup(GetFileName(filePaths[inMp3]));
                     tmpCard.songPath = "=0=";
                     Music tmpMus = LoadMusicStream(filePaths[inMp3]);
                     if (IsMusicValid(tmpMus))
@@ -830,13 +830,13 @@ enum OPT DrawPlay()
             char *tmpFilePaths = NULL;
             if (filePathCounter == 1)
             {
-                tmpFilePaths = tinyfd_openFileDialog(
+                tmpFilePaths = strdup(tinyfd_openFileDialog(
                     "Careoke - Pick your ammo",
                     "",
                     2,
                     filters,
                     ".mp3, .lrc",
-                    0);
+                    0));
                 if (tmpFilePaths == NULL)
                     TraceLog(LOG_ERROR, "CAREOKE: There was a error during taking the file input");
 
@@ -869,13 +869,13 @@ enum OPT DrawPlay()
 
             if (filePathCounter == 0)
             {
-                tmpFilePaths = tinyfd_openFileDialog(
+                tmpFilePaths = strdup(tinyfd_openFileDialog(
                     "Careoke - Pick your ammo",
                     "",
                     2,
                     filters,
                     ".mp3, .lrc",
-                    1);
+                    1));
                 if (tmpFilePaths == NULL)
                     TraceLog(LOG_ERROR, "CAREOKE: There was a error during taking the file input");
 
