@@ -64,6 +64,7 @@ bool isLrc = 0;
 int inMp3 = -1;
 int inLrc = -1;
 int Image_seal = 0;
+int scrollOffset = 0;
 
 /*
 EXPLANANTION:
@@ -621,9 +622,32 @@ enum OPT DrawPlay()
         else
         {
             Nex Nval = {0};
+            scrollOffset -= GetMouseWheelMove() * 40;
+            int TotalHeight = 0;
+            int Cardmargin = 50;
+
             for (int i = 0; i < cards.count; i++)
             {
-                Nval = DrawLibCard(BgLoc.x, BgLoc.y, BgLoc.width, Nval.cY, cards.card[i], i);
+                int cardHeight = MeasureTextHeight(TextFormat("%s\n%ds | Last Score: %d%%", cards.card[i].name, cards.card[i].length, cards.card[i].score), 40) + 40 * 2;
+
+                TotalHeight += cardHeight + Cardmargin;
+            }
+
+            int maxScroll = TotalHeight - BgLoc.height + Cardmargin;
+            if (maxScroll < 0)
+                maxScroll = 0;
+
+            if (scrollOffset < 0)
+                scrollOffset = 0;
+
+            if (scrollOffset > maxScroll)
+                scrollOffset = maxScroll;
+
+            BeginScissorMode(BgLoc.x, BgLoc.y, BgLoc.width, BgLoc.height);
+            for (int i = 0; i < cards.count; i++)
+            {
+                Nval = DrawLibCard(BgLoc.x, BgLoc.y - scrollOffset, BgLoc.width, Nval.cY, cards.card[i], i);
+
                 if (Nval.Act == ACTION_PLAY)
                 {
                     if (filePaths[0] != NULL)
@@ -644,6 +668,7 @@ enum OPT DrawPlay()
                     mode = PLAYING;
                 }
             }
+            EndScissorMode();
         }
     }
 
