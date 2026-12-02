@@ -239,6 +239,7 @@ Nex DrawLibCard(int maxCardX, int maxCardY, float maxCardW, int Y, MusicTrack ca
             Edoptions[2].y + Edoptions[2].height / 2 - MeasureTextHeight("DELETE", 50) / 2,
             50,
             BLACK);
+        EndScissorMode();
     }
 
     if (hoverButton(bufRec) && !ShoweditMenu)
@@ -669,7 +670,8 @@ enum OPT DrawPlay()
                     mode = PLAYING;
                 }
             }
-            EndScissorMode();
+            if (!ShoweditMenu)
+                EndScissorMode();
         }
     }
 
