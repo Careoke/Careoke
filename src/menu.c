@@ -622,7 +622,8 @@ enum OPT DrawPlay()
         else
         {
             Nex Nval = {0};
-            scrollOffset -= GetMouseWheelMove() * 40;
+            if (!ShoweditMenu)
+                scrollOffset -= GetMouseWheelMove() * 40;
             int TotalHeight = 0;
             int Cardmargin = 50;
 
