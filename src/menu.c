@@ -139,6 +139,7 @@ Nex DrawLibCard(int maxCardX, int maxCardY, float maxCardW, int Y, MusicTrack ca
     static float playAnim = 0.0f;
     static float thcikAnim = 0.0f;
     static float alphaAnim = 0.0f;
+    static int target_index = -1;
     float maxAnim = playWidth * 2.0f;
 
     Rectangle bufRec = {
@@ -186,7 +187,13 @@ Nex DrawLibCard(int maxCardX, int maxCardY, float maxCardW, int Y, MusicTrack ca
             alphaAnim += 300.0f * GetFrameTime();
         }
         if (isMouseClicked())
+        {
             ShoweditMenu = !ShoweditMenu;
+            if (ShoweditMenu)
+                target_index = index;
+            else
+                target_index = -1;
+        }
     }
     else if (hoveredIndex2 == index)
     {
@@ -204,7 +211,10 @@ Nex DrawLibCard(int maxCardX, int maxCardY, float maxCardW, int Y, MusicTrack ca
     if (ShoweditMenu)
     {
         if (IsKeyPressed(KEY_ESCAPE))
+        {
+            target_index = -1;
             ShoweditMenu = false;
+        }
         DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), (Color){255, 255, 255, 255 / 7});
 
         Rectangle Edoptions[3];
@@ -218,6 +228,14 @@ Nex DrawLibCard(int maxCardX, int maxCardY, float maxCardW, int Y, MusicTrack ca
         DrawRectangleRec(Edoptions[0], GREEN);
         DrawRectangleRec(Edoptions[1], BLUE);
         DrawRectangleRec(Edoptions[2], RED);
+
+        if (hoverButton(Edoptions[0]) && isMouseClicked())
+        {
+            ShoweditMenu = false;
+            int selected = target_index;
+            target_index = -1;
+            return (Nex){ACTION_PLAY, Y + CardHeight + margin, selected};
+        }
 
         DrawText(
             "PLAY",
@@ -290,10 +308,10 @@ Nex DrawLibCard(int maxCardX, int maxCardY, float maxCardW, int Y, MusicTrack ca
         DrawPoly((Vector2){cardX + 30 + playWidth / 2.0f, cardY + CardHeight / 2.0f}, 3, playWidth / 2.0f, 0.0f, BLACK);
 
     if (!ShoweditMenu && enter && !hoverButton(eBoundbox) && hoverButton(bufRec) && isMouseClicked())
-        return (Nex){ACTION_PLAY, Y + CardHeight + margin};
+        return (Nex){ACTION_PLAY, Y + CardHeight + margin, index};
 
     else
-        return (Nex){ACTION_NONE, Y + CardHeight + margin};
+        return (Nex){ACTION_NONE, Y + CardHeight + margin, 0};
 }
 
 enum OPT DrawPlay()
@@ -658,16 +676,18 @@ enum OPT DrawPlay()
                     if (filePaths[1] != NULL)
                         free(filePaths[1]);
 
-                    int pathLen = strlen(cards.card[i].musicPath) + 1;
+                    int pathLen = strlen(cards.card[Nval.Optindex].musicPath) + 1;
                     filePaths[0] = calloc(pathLen, sizeof(char));
-                    strcpy(filePaths[0], cards.card[i].musicPath);
+                    strcpy(filePaths[0], cards.card[Nval.Optindex].musicPath);
 
-                    pathLen = strlen(cards.card[i].lrcPath) + 1;
+                    pathLen = strlen(cards.card[Nval.Optindex].lrcPath) + 1;
                     filePaths[1] = calloc(pathLen, sizeof(char));
-                    strcpy(filePaths[1], cards.card[i].lrcPath);
+                    strcpy(filePaths[1], cards.card[Nval.Optindex].lrcPath);
 
                     filePathCounter = MAX_FILEPATH_RECORDED;
                     mode = PLAYING;
+
+                    break;
                 }
             }
             if (!ShoweditMenu)

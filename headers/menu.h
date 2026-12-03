@@ -32,6 +32,7 @@ typedef struct Nex
 {
     enum CardAction Act;
     int cY;
+    int Optindex;
 } Nex;
 
 /**
