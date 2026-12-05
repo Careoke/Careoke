@@ -56,6 +56,15 @@ bool hoverButton(Rectangle rec);
 bool isMouseClicked();
 
 /**
+ * @brief Checks if any mouse button was releassed after click
+ *
+ * @warning returns true for both left anf right
+ *
+ * @return Returns true if releassed false if no
+ */
+bool isMouseRleassed();
+
+/**
  * breif free the `filePaths[]` array
  */
 void freeFilePaths();

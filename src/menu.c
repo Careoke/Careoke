@@ -234,7 +234,18 @@ Nex DrawLibCard(int maxCardX, int maxCardY, float maxCardW, int Y, MusicTrack ca
             ShoweditMenu = false;
             int selected = target_index;
             target_index = -1;
+            TraceLog(LOG_INFO, "Careoke: Starting Index: %d", selected);
             return (Nex){ACTION_PLAY, Y + CardHeight + margin, selected};
+        }
+
+        if (hoverButton(Edoptions[2]) && isMouseRleassed())
+        {
+            int selected = target_index;
+            target_index = -1;
+            TraceLog(LOG_INFO, "Careoke: Deleting Index: %d", selected);
+            RemoveCardEx(AppData, tmpEditData, selected + 1);
+            ShoweditMenu = false;
+            return (Nex){ACTION_CALIBRATE, Y + CardHeight + margin, 0};
         }
 
         DrawText(
@@ -688,6 +699,10 @@ enum OPT DrawPlay()
                     mode = PLAYING;
 
                     break;
+                }
+                if (Nval.Act == ACTION_CALIBRATE)
+                {
+                    ReadOKEData(AppData, &cards, &sett);
                 }
             }
             if (!ShoweditMenu)

@@ -52,6 +52,11 @@ bool isMouseClicked()
     return (IsMouseButtonPressed(MOUSE_BUTTON_LEFT) || IsMouseButtonPressed(MOUSE_BUTTON_RIGHT));
 }
 
+bool isMouseRleassed()
+{
+    return (IsMouseButtonReleased(MOUSE_BUTTON_LEFT) || IsMouseButtonReleased(MOUSE_BUTTON_RIGHT));
+}
+
 void freeFilePaths()
 {
     for (int i = 0; i < MAX_FILEPATH_RECORDED; i++)
