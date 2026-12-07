@@ -270,7 +270,7 @@ bool Player(const char *musicDir, char *lrcDir)
                     }
                     if (hoverButton(Setting) && isMouseClicked())
                         showWindow = !(showWindow);
-                    if (hoverButton(pExit) && isMouseClicked())
+                    if (hoverButton(pExit) && isMouseRleassed()) // if we use releeased here it would stop counting the main emnu exit as clciked (sometime it does)
                     {
                         StopMusicStream(mus);
                         UnloadMusicStream(mus);
