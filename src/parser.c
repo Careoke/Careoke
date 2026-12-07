@@ -67,7 +67,7 @@ char *ReadFileStream(FILE *f, int spacing)
     return buffer;
 }
 
-int ValidateOke(char *dir)
+int ValidateOke(const char *dir)
 {
     FILE *f = fopen(dir, "r");
     if (!f)
@@ -187,7 +187,7 @@ int ValidateOke(char *dir)
     return 0;
 }
 
-int ReadOKEData(char *dir, Deck *cards, Settings *sets)
+int ReadOKEData(const char *dir, Deck *cards, Settings *sets)
 {
     FILE *f = fopen(dir, "r");
     if (!f)
@@ -321,7 +321,7 @@ int ReadOKEData(char *dir, Deck *cards, Settings *sets)
     return 0;
 }
 
-int SetSettingDataEx(char *Indir, char *Outdir, SettingType type, char *val)
+int SetSettingDataEx(const char *Indir, const char *Outdir, SettingType type, const char *val)
 {
     FILE *f = fopen(Indir, "r");
     if (!f)
@@ -501,7 +501,7 @@ int SetSettingDataEx(char *Indir, char *Outdir, SettingType type, char *val)
     return 0;
 }
 
-int SetCardDataEx(char *Indir, char *Outdir, Cardtype type, int cardIndex, char *val)
+int SetCardDataEx(const char *Indir, const char *Outdir, Cardtype type, int cardIndex, const char *val)
 {
     FILE *f = fopen(Indir, "r");
     if (!f)
@@ -670,7 +670,7 @@ int SetCardDataEx(char *Indir, char *Outdir, Cardtype type, int cardIndex, char 
     return 0;
 }
 
-int AddNewCardEx(char *Indir, char *Outdir, MusicTrack NewCard)
+int AddNewCardEx(const char *Indir, const char *Outdir, MusicTrack NewCard)
 {
     if (
         (NewCard.name == NULL || strcmp(NewCard.name, ZERO) == 0) ||
@@ -781,7 +781,7 @@ int AddNewCardEx(char *Indir, char *Outdir, MusicTrack NewCard)
     return 0;
 }
 
-int RemoveCardEx(char *Indir, char *Outdir, int cardIndex)
+int RemoveCardEx(const char *Indir, const char *Outdir, int cardIndex)
 {
     FILE *f = fopen(Indir, "r");
     if (!f)
@@ -898,27 +898,27 @@ int RemoveCardEx(char *Indir, char *Outdir, int cardIndex)
     return 0;
 }
 
-int SetSettingData(char *dir, SettingType type, char *val)
+int SetSettingData(const char *dir, SettingType type, char *val)
 {
     return SetSettingDataEx(dir, TMPF, type, val);
 }
 
-int SetCardData(char *dir, Cardtype type, int cardIndex, char *val)
+int SetCardData(const char *dir, Cardtype type, int cardIndex, char *val)
 {
     return SetCardDataEx(dir, TMPF, type, cardIndex, val);
 }
 
-int AddNewCard(char *dir, MusicTrack NewCard)
+int AddNewCard(const char *dir, MusicTrack NewCard)
 {
     return AddNewCardEx(dir, TMPF, NewCard);
 }
 
-int RemoveCard(char *dir, int cardIndex)
+int RemoveCard(const char *dir, int cardIndex)
 {
     return RemoveCardEx(dir, TMPF, cardIndex);
 }
 
-int ResetLiboke(char *dir)
+int ResetLiboke(const char *dir)
 {
     FILE *file = fopen(dir, "w");
     if (file == NULL)
@@ -929,7 +929,7 @@ int ResetLiboke(char *dir)
     return fclose(file) == 0;
 }
 
-int ExportLiboke(char *inDir, char *outDir, int comments)
+int ExportLiboke(const char *inDir, const char *outDir, int comments)
 {
     FILE *f = fopen(inDir, "r");
     if (!f)

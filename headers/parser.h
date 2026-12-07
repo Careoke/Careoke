@@ -182,7 +182,7 @@ void freeLiboke(Deck deck, Settings sets);
  *
  * @returns Return 0 if valid, if not return 1
  */
-int ValidateOke(char *dir);
+int ValidateOke(const char *dir);
 
 /**
  * @brief Reads the liboke file and fill the value
@@ -196,7 +196,7 @@ int ValidateOke(char *dir);
  * @returns Returns 1 if anything goes wrong
  *
  */
-int ReadOKEData(char *dir, Deck *cards, Settings *sets);
+int ReadOKEData(const char *dir, Deck *cards, Settings *sets);
 
 /**
  * @brief change or set a specific value in the sets of settings
@@ -214,7 +214,7 @@ int ReadOKEData(char *dir, Deck *cards, Settings *sets);
  * @returns Returns 1 if anything goes wrong
  *
  */
-int SetSettingDataEx(char *Indir, char *Outdir, SettingType type, char *val);
+int SetSettingDataEx(const char *Indir, const char *Outdir, SettingType type, const char *val);
 
 /**
  * @brief change or set a specific value in a specifc index of card
@@ -234,7 +234,7 @@ int SetSettingDataEx(char *Indir, char *Outdir, SettingType type, char *val);
  * @returns Returns 1 if anything goes wrong
  *
  */
-int SetCardDataEx(char *Indir, char *Outdir, Cardtype type, int cardIndex, char *val);
+int SetCardDataEx(const char *Indir, const char *Outdir, Cardtype type, int cardIndex, const char *val);
 
 /**
  * @brief Add a new card to the card list
@@ -250,7 +250,7 @@ int SetCardDataEx(char *Indir, char *Outdir, Cardtype type, int cardIndex, char 
  * @returns Returns 1 if anything goes wrong
  *
  */
-int AddNewCardEx(char *Indir, char *Outdir, MusicTrack NewCard);
+int AddNewCardEx(const char *Indir, const char *Outdir, MusicTrack NewCard);
 
 /**
  * @brief Add a new card to the card list
@@ -266,7 +266,7 @@ int AddNewCardEx(char *Indir, char *Outdir, MusicTrack NewCard);
  * @returns Returns 1 if anything goes wrong
  *
  */
-int RemoveCardEx(char *Indir, char *Outdir, int cardIndex);
+int RemoveCardEx(const char *Indir, const char *Outdir, int cardIndex);
 
 /**
  * @brief simpler SetSettingDataEx()
@@ -282,7 +282,7 @@ int RemoveCardEx(char *Indir, char *Outdir, int cardIndex);
  * @returns Returns 1 if anything goes wrong
  *
  */
-int SetSettingData(char *dir, SettingType type, char *val);
+int SetSettingData(const char *dir, SettingType type, char *val);
 
 /**
  * @brief change or set a specific value in a specifc index of card
@@ -300,7 +300,7 @@ int SetSettingData(char *dir, SettingType type, char *val);
  * @returns Returns 1 if anything goes wrong
  *
  */
-int SetCardData(char *dir, Cardtype type, int cardIndex, char *val);
+int SetCardData(const char *dir, Cardtype type, int cardIndex, char *val);
 
 /**
  * @brief Add a new card to the card list
@@ -314,7 +314,7 @@ int SetCardData(char *dir, Cardtype type, int cardIndex, char *val);
  * @returns Returns 1 if anything goes wrong
  *
  */
-int AddNewCard(char *dir, MusicTrack NewCard);
+int AddNewCard(const char *dir, MusicTrack NewCard);
 
 /**
  * @brief Add a new card to the card list
@@ -328,7 +328,7 @@ int AddNewCard(char *dir, MusicTrack NewCard);
  * @returns Returns 1 if anything goes wrong
  *
  */
-int RemoveCard(char *dir, int cardIndex);
+int RemoveCard(const char *dir, int cardIndex);
 
 /**
  * @brief Reset the file into the default liboke
@@ -337,7 +337,7 @@ int RemoveCard(char *dir, int cardIndex);
  *
  * @returns Returns 1 if anything goes wrong
  */
-int ResetLiboke(char *dir);
+int ResetLiboke(const char *dir);
 
 /**
  * @brief Export the liboke to a output file
@@ -350,6 +350,6 @@ int ResetLiboke(char *dir);
  *
  * @returns Returns 1 if anything goes wrong
  */
-int ExportLiboke(char *inDir, char *outDir, int comments);
+int ExportLiboke(const char *inDir, const char *outDir, int comments);
 
 #endif // !PARSER_H
