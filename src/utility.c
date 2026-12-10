@@ -42,6 +42,18 @@ Color SaveButcol = {
 Color CancelButcol = {
     64, 106, 175, 255};
 
+float UIScale = 1.0f;
+
+void UpdateUIScale(void)
+{
+    UIScale = fminf(GetScreenWidth() / 1920.0f, GetScreenHeight() / 1080.0f);
+}
+
+float Scale(float val)
+{
+    return val * UIScale;
+}
+
 bool hoverButton(Rectangle rec)
 {
     return CheckCollisionPointRec(GetMousePosition(), rec);

@@ -93,6 +93,7 @@ int main()
     Music bg = LoadMusicStreamFromMemory(".mp3", bg_from_yt, bg_from_yt_size);
 #endif
 
+    UpdateUIScale();
     PlayMusicStream(bg);
     while (1)
     {

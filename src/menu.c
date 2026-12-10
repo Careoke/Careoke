@@ -1160,21 +1160,43 @@ int DrawPlayMenu()
     else
         isWindowFocus = false;
 
-    DrawText("C", ((GetScreenWidth() / 2) - (MeasureText("Careoke", 120) / 2)) + 120, (((GetScreenHeight() / 2) - 125)), 120, Ccol);
-    DrawText("areoke", ((GetScreenWidth() / 2) - (MeasureText("areoke", 50) / 2)), (GetScreenHeight() / 2) - 100, 50, Tcol);
-    DrawRectangle(((GetScreenWidth() / 2) - (MeasureText("areoke", 50) / 2)) + 40, (GetScreenHeight() / 2) - 50, 200, 25, Bocol);
+    DrawText(
+        "C",
+        ((GetScreenWidth() / 2) - (MeasureText("Careoke", Scale(120)) / 2)) + Scale(120),
+        (((GetScreenHeight() / 2) - Scale(125))),
+        Scale(120),
+        Ccol);
 
-    play.x = ((GetScreenWidth() / 2) - (MeasureText("Careoke", 50) / 2)) - 75;
-    play.y = (GetScreenHeight() / 2) + 40;
+    DrawText(
+        "areoke",
+        ((GetScreenWidth() / 2) - (MeasureText("areoke", Scale(50)) / 2)),
+        (GetScreenHeight() / 2) - Scale(100),
+        Scale(50),
+        Tcol);
+
+    DrawRectangle(
+        ((GetScreenWidth() / 2) - (MeasureText("areoke", Scale(50)) / 2)) + Scale(40),
+        (GetScreenHeight() / 2) - Scale(50),
+        Scale(200),
+        Scale(25),
+        Bocol);
+
+    play.x = ((GetScreenWidth() / 2) - (MeasureText("Careoke", Scale(50)) / 2)) - Scale(75);
+    play.y = (GetScreenHeight() / 2) + Scale(40);
     DrawRectangleRec(play, Butcol1);
     setting.x = play.x;
-    setting.y = (GetScreenHeight() / 2) + (40 + 75 + 15);
+    setting.y = (GetScreenHeight() / 2) + Scale(40 + 75 + 15);
     DrawRectangleRec(setting, Butcol2);
     credit.x = play.x;
-    credit.y = (GetScreenHeight() / 2) + (40 + 75 + 106);
+    credit.y = (GetScreenHeight() / 2) + Scale(40 + 75 + 106);
     DrawRectangleRec(credit, Butcol3);
     Exit.x = play.x;
-    Exit.y = (GetScreenHeight() / 2) + (40 + 75 + 106 * 2);
+    Exit.y = (GetScreenHeight() / 2) + Scale(40 + 75 + 106 * 2);
+    DrawRectangleRec(Exit, Butcol4);
+
+    // version
+    DrawText(VERSION, Scale(10), GetScreenHeight() - Scale(50), Scale(50), BLACK);
+    DrawText(TYPE, Scale(20) + MeasureText(VERSION, Scale(50)), GetScreenHeight() - Scale(50), Scale(30), RED);
     DrawRectangleRec(Exit, Butcol4);
 
     // version
@@ -1183,24 +1205,24 @@ int DrawPlayMenu()
 
     DrawText(
         "PLAY",
-        play.x + ((play.width / 2) - MeasureText("PLAY", 50) / 2),
-        play.y + 15,
-        50, Textcol);
+        play.x + ((play.width / 2) - MeasureText("PLAY", Scale(50)) / 2),
+        play.y + Scale(15),
+        Scale(50), Textcol);
     DrawText(
         "SETTINGS",
-        setting.x + ((setting.width / 2) - MeasureText("SETTINGS", 50) / 2),
-        setting.y + 15,
-        50, Textcol);
+        setting.x + ((setting.width / 2) - MeasureText("SETTINGS", Scale(50)) / 2),
+        setting.y + Scale(15),
+        Scale(50), Textcol);
     DrawText(
         "CREDITS",
-        credit.x + ((credit.width / 2) - MeasureText("CREDITS", 50) / 2),
-        credit.y + 15,
-        50, Textcol);
+        credit.x + ((credit.width / 2) - MeasureText("CREDITS", Scale(50)) / 2),
+        credit.y + Scale(15),
+        Scale(50), Textcol);
     DrawText(
         "EXIT",
-        Exit.x + ((Exit.width / 2) - MeasureText("EXIT", 50) / 2),
-        Exit.y + 15,
-        50, Textcol);
+        Exit.x + ((Exit.width / 2) - MeasureText("EXIT", Scale(50)) / 2),
+        Exit.y + Scale(15),
+        Scale(50), Textcol);
 
     if (!showExit)
     {
@@ -1251,10 +1273,10 @@ int DrawPlayMenu()
         ExitButton2.width = ExitButton1.width;
         ExitButton1.height = ExitWindow.height * 0.25f;
         ExitButton2.height = ExitButton1.height;
-        ExitButton1.y = ExitWindow.y + ExitWindow.height - ExitButton1.height - 20;
+        ExitButton1.y = ExitWindow.y + ExitWindow.height - ExitButton1.height - Scale(20);
         ExitButton2.y = ExitButton1.y;
-        ExitButton1.x = ExitWindow.x + 35;
-        ExitButton2.x = ExitButton1.x + ExitButton1.width + 60;
+        ExitButton1.x = ExitWindow.x + Scale(35);
+        ExitButton2.x = ExitButton1.x + ExitButton1.width + Scale(60);
 
         DrawRectangleRec(
             ExitWindow,
@@ -1262,24 +1284,24 @@ int DrawPlayMenu()
 
         DrawText(
             "Would you Like to Exit?",
-            ExitWindow.x + 35,
-            ExitWindow.y + 35,
-            50,
+            ExitWindow.x + Scale(35),
+            ExitWindow.y + Scale(35),
+            Scale(50),
             (Color){177, 211, 185, 255});
 
         DrawRectangleRec(ExitButton1, ExitButcol1);
         DrawText(
             "Exit",
-            ExitButton1.x + ((ExitButton1.width / 2) - MeasureText("Exit", 40) / 2),
-            ExitButton1.y + ((ExitButton1.height / 2) - MeasureTextHeight("Exit", 40) / 2),
-            40,
+            ExitButton1.x + ((ExitButton1.width / 2) - MeasureText("Exit", Scale(40)) / 2),
+            ExitButton1.y + ((ExitButton1.height / 2) - MeasureTextHeight("Exit", Scale(40)) / 2),
+            Scale(40),
             (Color){255, 229, 191, 255});
         DrawRectangleRec(ExitButton2, ExitButcol2);
         DrawText(
             "Cancle",
-            ExitButton2.x + ((ExitButton2.width / 2) - MeasureText("Cancle", 40) / 2),
-            ExitButton2.y + ((ExitButton2.height / 2) - MeasureTextHeight("Cancle", 40) / 2),
-            40,
+            ExitButton2.x + ((ExitButton2.width / 2) - MeasureText("Cancle", Scale(40)) / 2),
+            ExitButton2.y + ((ExitButton2.height / 2) - MeasureTextHeight("Cancle", Scale(40)) / 2),
+            Scale(40),
             (Color){255, 229, 191, 255});
 
         if (hoverButton(ExitButton1))

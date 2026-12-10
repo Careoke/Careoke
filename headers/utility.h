@@ -9,6 +9,7 @@
 #include <raylib.h>
 #endif // RELEASE
 #include "global.h"
+#include <math.h>
 
 /**
  * @brief a enum that holds postions to show a dialouge
@@ -36,6 +37,16 @@ typedef struct Card
     Color CardColor;
     Color TextColor;
 } Card;
+
+/**
+ *
+ */
+void UpdateUIScale(void);
+
+/**
+ *
+ */
+float Scale(float val);
 
 /**
  * @brief Take a Rectangle rec and checks if there was a collision between the rectangle and mouse
